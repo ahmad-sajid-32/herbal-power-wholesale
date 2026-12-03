@@ -33,6 +33,10 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
 .nav-link::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:.3rem;height:2px;border-radius:9999px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .nav-link:hover::after,.nav-link:focus-visible::after{transform:scaleX(1)}
 
+/* Hero scrims (Prototype A): deep-green gradients built from the primary-dark token via color-mix */
+.hero-scrim{background:linear-gradient(to right,color-mix(in srgb,var(--primary-dark) 96%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 84%,transparent) 38%,color-mix(in srgb,var(--primary-dark) 38%,transparent) 60%,transparent 78%)}
+.hero-scrim-mobile{background:linear-gradient(to top,color-mix(in srgb,var(--primary-dark) 95%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 80%,transparent) 48%,color-mix(in srgb,var(--primary-dark) 58%,transparent) 100%)}
+
 /* FAQ accordion: hide the native marker (a Lucide chevron is rendered instead) */
 details.faq>summary{list-style:none}
 details.faq>summary::-webkit-details-marker{display:none}

@@ -7,12 +7,12 @@ export const metadata = { title: "FAQs — Herbal Power Wholesale" };
 export default async function FaqsPage() {
   const faqs = await catalog.getFaqs();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="w-full px-4 py-8 sm:px-6 lg:px-10 2xl:px-16">
       <Reveal>
         <h1 className="text-3xl font-extrabold text-primary-dark">Frequently Asked Questions</h1>
         <div aria-hidden="true" className="mt-3 h-1 w-14 rounded-full bg-accent" />
       </Reveal>
-      <div className="mt-6 space-y-3">
+      <div className="mt-6 max-w-4xl space-y-3">
         {faqs.map((f) => (
           <details
             key={f.question}

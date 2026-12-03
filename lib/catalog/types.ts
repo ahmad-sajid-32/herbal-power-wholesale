@@ -27,12 +27,12 @@ export interface Category {
 export interface HeroSlide {
   id: string;
   headline: string;
+  /** Optional second headline line, rendered in accent gold under the headline. */
+  headlineAccent?: string;
   subHeadline: string;
   urduCallout?: string;
   ctaLabel: string;
   ctaHref: string;
-  featuredProductSlugs: string[];
-  badges: string[];
   /** CMS-managed slide imagery — client can swap these without code changes. */
   imageDesktop: string;
   imageMobile: string;
@@ -74,6 +74,8 @@ export interface SocialLink {
 export interface SiteConfig {
   brandName: string;
   tagline: string;
+  /** Trust badges shared by every hero slide (kept in site config so all slides stay consistent). */
+  heroBadges: string[];
   logoDesktop: string;
   logoMobile: string;
   logoIcon: string;

@@ -6,11 +6,11 @@ export const metadata = { title: "Regulatory Documents — Herbal Power Wholesal
 export default async function DocumentsPage() {
   const docs = await catalog.getDocuments();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="w-full px-4 py-8 sm:px-6 lg:px-10 2xl:px-16">
       <Reveal>
         <h1 className="text-3xl font-extrabold text-primary-dark">Regulatory Documents</h1>
         <div aria-hidden="true" className="mt-3 h-1 w-14 rounded-full bg-accent" />
-        <p className="mt-3 text-muted">
+        <p className="mt-3 max-w-3xl text-muted">
           Our DRAP and quality documents are available for practitioners and partners to view and download before ordering.
         </p>
       </Reveal>

@@ -7,7 +7,7 @@ export default async function Header() {
   const siteConfig = await catalog.getSiteConfig();
   return (
     <header className="bg-surface">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
+      <div className="flex w-full flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-10 2xl:px-16">
         <Link href="/" className="flex items-center" aria-label={`${siteConfig.brandName} home`}>
           <picture>
             <source media="(max-width: 639px)" srcSet={siteConfig.logoMobile} />
@@ -65,7 +65,7 @@ export default async function Header() {
         </div>
       </div>
       <nav aria-label="Primary" className="bg-primary">
-        <ul className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 py-2">
+        <ul className="flex w-full flex-wrap gap-1 px-4 py-2 sm:px-6 lg:px-10 2xl:px-16">
           {site.nav.map((n, i) => (
             <li key={n.href}>
               <Link

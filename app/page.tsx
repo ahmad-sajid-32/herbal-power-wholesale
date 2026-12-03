@@ -10,13 +10,18 @@ import BottomCards from "@/components/BottomCards";
 import Reveal from "@/components/Reveal";
 
 export default async function Home() {
-  const [slides, products, faqs] = await Promise.all([catalog.getHeroSlides(), catalog.getProducts(), catalog.getFaqs()]);
+  const [slides, products, faqs, siteConfig] = await Promise.all([
+    catalog.getHeroSlides(),
+    catalog.getProducts(),
+    catalog.getFaqs(),
+    catalog.getSiteConfig(),
+  ]);
   const catalogProducts = products.filter((p) => !["alginis-plus", "nigo-clove-oil"].includes(p.slug));
   return (
     <div>
-      <HeroCarousel slides={slides} products={products} />
+      <HeroCarousel slides={slides} badges={siteConfig.heroBadges} eyebrow={siteConfig.brandName} />
       <Reveal>
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 lg:grid-cols-[1fr_320px]">
+        <div className="grid w-full grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-10 2xl:px-16">
           <section aria-labelledby="products-heading" className="min-w-0">
             <div className="mb-4">
               <div className="flex items-center justify-between gap-3">
@@ -53,7 +58,7 @@ export default async function Home() {
           <SidebarCards />
         </div>
       </Reveal>
-      <div className="mx-auto max-w-7xl space-y-6 px-4 pb-10">
+      <div className="w-full space-y-6 px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
         <Reveal>
           <TrustBar />
         </Reveal>

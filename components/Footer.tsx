@@ -5,7 +5,7 @@ export default async function Footer() {
   const siteConfig = await catalog.getSiteConfig();
   return (
     <footer className="mt-10 bg-primary-dark text-surface">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 lg:px-10 2xl:px-16">
         <p className="font-bold">
           {siteConfig.brandName} – <span className="text-accent">{site.footerTagline}</span>
         </p>
