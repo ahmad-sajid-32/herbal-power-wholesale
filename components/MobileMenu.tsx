@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Clock, Menu, Phone, ShoppingCart, X } from "lucide-react";
+import { ChevronRight, Clock, Menu, Phone, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/nav";
 import Logo from "./Logo";
+import CartLink from "./CartLink";
 import HeaderActions from "./HeaderActions";
 
 interface MobileMenuProps {
@@ -54,16 +55,7 @@ export default function MobileMenu({ brandName, desktopSrc, mobileSrc, lightSrc,
   return (
     <div className="lg:hidden">
       <div className="flex items-center gap-1.5">
-        <Link
-          href="/cart"
-          aria-label="Cart, 0 items"
-          className="relative flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors duration-300 hover:bg-primary-soft"
-        >
-          <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-foreground">
-            0
-          </span>
-        </Link>
+        <CartLink variant="icon" />
         <button
           type="button"
           onClick={() => setOpen(true)}

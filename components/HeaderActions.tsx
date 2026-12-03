@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ShoppingCart, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
+import CartLink from "./CartLink";
 
 /**
  * The Practitioner Portal + Cart actions, shared by the desktop navbar
  * ("bar" — side-by-side pills) and the mobile menu ("stacked" — full-width
- * pills in the prototype's gold / outlined-cream treatment).
+ * pills in the prototype's gold / outlined-cream treatment). The cart pill
+ * is the live CartLink, fed by the cart context.
  */
 export default function HeaderActions({ variant = "bar" }: { variant?: "bar" | "stacked" }) {
   if (variant === "stacked") {
@@ -17,14 +19,7 @@ export default function HeaderActions({ variant = "bar" }: { variant?: "bar" | "
           <UserRound className="h-4 w-4" aria-hidden="true" />
           Practitioner Portal
         </Link>
-        <Link
-          href="/cart"
-          aria-label="Cart, 0 items"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-cream px-5 py-3 text-sm font-semibold text-cream transition duration-300 hover:bg-cream/10"
-        >
-          <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-          Cart (0)
-        </Link>
+        <CartLink variant="stacked" />
       </div>
     );
   }
@@ -38,14 +33,7 @@ export default function HeaderActions({ variant = "bar" }: { variant?: "bar" | "
         <UserRound className="h-4 w-4" aria-hidden="true" />
         Practitioner Portal
       </Link>
-      <Link
-        href="/cart"
-        aria-label="Cart, 0 items"
-        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-bold text-foreground transition duration-300 hover:bg-accent-soft hover:shadow-md"
-      >
-        <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-        Cart (0)
-      </Link>
+      <CartLink variant="bar" />
     </div>
   );
 }

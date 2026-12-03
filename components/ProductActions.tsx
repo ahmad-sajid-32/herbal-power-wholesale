@@ -1,57 +1,76 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MapPin, Minus, Plus, ShoppingCart } from "lucide-react";
+import { Check, MapPin, ShoppingCart } from "lucide-react";
+import { useCart } from "@/lib/cart";
+import QuantityStepper from "./QuantityStepper";
 
 /**
- * Buy-panel actions for the product detail page (Prototype A): a quantity
- * stepper (local UI state only — there is no cart logic behind it yet),
- * Add to Cart → /cart, and Find a Store → /find-a-store.
+ * Buy-panel actions for the product detail page (Prototype A): the shared
+ * quantity stepper, an Add to Cart button that writes to the real cart
+ * context (with a brief "Added" confirmation + View Cart link), and
+ * Find a Store → /find-a-store.
  */
-export default function ProductActions({ productName }: { productName: string }) {
+export default function ProductActions({
+  slug,
+  productName,
+}: {
+  slug: string;
+  productName: string;
+}) {
   const [qty, setQty] = useState(1);
-  const decrease = () => setQty((q) => Math.max(1, q - 1));
-  const increase = () => setQty((q) => Math.min(999, q + 1));
+  const [added, setAdded] = useState(false);
+  const timer = useRef<number | null>(null);
+  const { add } = useCart();
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const handleAdd = () => {
+    add(slug, qty);
+    setAdded(true);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setAdded(false), 2000);
+  };
 
   return (
     <div className="mt-7 flex flex-wrap items-center gap-3">
-      <div
-        role="group"
-        aria-label={`Quantity for ${productName}`}
-        className="inline-flex items-center rounded-full border border-border bg-surface"
-      >
-        <button
-          type="button"
-          onClick={decrease}
-          disabled={qty <= 1}
-          aria-label="Decrease quantity"
-          className="flex h-12 w-11 items-center justify-center rounded-full text-primary transition duration-300 hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-        >
-          <Minus className="h-4 w-4" aria-hidden="true" />
-        </button>
-        <span aria-live="polite" className="w-10 text-center text-lg font-bold text-primary-dark">
-          <span className="sr-only">Quantity:</span>
-          {qty}
-        </span>
-        <button
-          type="button"
-          onClick={increase}
-          disabled={qty >= 999}
-          aria-label="Increase quantity"
-          className="flex h-12 w-11 items-center justify-center rounded-full text-primary transition duration-300 hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
+      <QuantityStepper
+        value={qty}
+        onChange={setQty}
+        label={`Quantity for ${productName}`}
+      />
 
-      <Link
-        href="/cart"
-        className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-bold text-foreground shadow-md transition duration-300 hover:bg-accent-soft hover:shadow-lg"
+      <button
+        type="button"
+        onClick={handleAdd}
+        className={`inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold shadow-md transition duration-300 hover:shadow-lg ${
+          added
+            ? "bg-primary text-surface hover:bg-primary-light"
+            : "bg-accent text-foreground hover:bg-accent-soft"
+        }`}
       >
-        <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-        Add to Cart
-      </Link>
+        {added ? (
+          <Check className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+        )}
+        {added ? "Added to Cart" : "Add to Cart"}
+      </button>
+
+      {added && (
+        <Link
+          href="/cart"
+          className="font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-300 hover:text-primary-light"
+        >
+          View Cart
+        </Link>
+      )}
 
       <Link
         href="/find-a-store"

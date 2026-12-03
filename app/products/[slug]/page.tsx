@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ))}
           </dl>
 
-          <ProductActions productName={p.name} />
+          <ProductActions slug={p.slug} productName={p.name} />
 
           {/* Accordions — only sections whose data exists for this product */}
           <div className="mt-8 space-y-3">
