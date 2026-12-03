@@ -30,10 +30,13 @@ export default function ProductCard({
   product,
   index = 0,
   variant = "grid",
+  linkTabIndex,
 }: {
   product: Product;
   index?: number;
   variant?: "grid" | "carousel";
+  /** Set to -1 for duplicate carousel copies so keyboard focus skips them. */
+  linkTabIndex?: number;
 }) {
   const aspectClass =
     variant === "carousel" ? "aspect-[4/5] sm:aspect-[5/6] lg:aspect-[10/13]" : "aspect-[3/4.8] sm:aspect-[4/4.6]";
@@ -46,6 +49,7 @@ export default function ProductCard({
   return (
     <Link
       href={`/products/${product.slug}`}
+      tabIndex={linkTabIndex}
       aria-label={`View details of ${product.name}`}
       className={`group relative block ${aspectClass} w-full min-w-0 overflow-hidden rounded-2xl bg-primary-dark shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl`}
     >
