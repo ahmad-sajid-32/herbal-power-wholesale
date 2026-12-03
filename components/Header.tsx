@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Search, ShoppingCart, UserRound } from "lucide-react";
 import site from "@/data/site.json";
 import { catalog } from "@/lib/catalog";
 
@@ -23,8 +24,11 @@ export default async function Header() {
             placeholder={site.searchPlaceholder}
             className="w-full rounded-l-full border border-border bg-surface px-4 py-2 text-sm"
           />
-          <button className="rounded-r-full bg-primary px-4 text-surface" aria-label="Search">
-            ⌕
+          <button
+            className="flex items-center justify-center rounded-r-full bg-primary px-4 text-surface transition-colors duration-300 hover:bg-primary-light"
+            aria-label="Search"
+          >
+            <Search className="h-5 w-5" aria-hidden="true" />
           </button>
         </form>
         <div className="ml-auto flex items-center gap-2">
@@ -36,17 +40,26 @@ export default async function Header() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary"
+                  className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary transition duration-300 hover:bg-primary hover:text-surface"
                 >
                   {s.label}
                 </a>
               </li>
             ))}
           </ul>
-          <Link href="/portal" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-surface">
+          <Link
+            href="/portal"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-surface transition duration-300 hover:bg-primary-light hover:shadow-md"
+          >
+            <UserRound className="h-4 w-4" aria-hidden="true" />
             Practitioner Portal
           </Link>
-          <Link href="/cart" className="rounded-full bg-accent px-4 py-2 text-sm font-bold text-foreground" aria-label="Cart, 0 items">
+          <Link
+            href="/cart"
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-bold text-foreground transition duration-300 hover:bg-accent-soft hover:shadow-md"
+            aria-label="Cart, 0 items"
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             Cart (0)
           </Link>
         </div>
@@ -58,7 +71,7 @@ export default async function Header() {
               <Link
                 href={n.href}
                 aria-current={i === 0 ? "page" : undefined}
-                className={`block rounded-full px-3 py-1.5 text-sm font-semibold ${i === 0 ? "bg-accent text-foreground" : "text-surface hover:bg-primary-light"}`}
+                className={`nav-link block rounded-full px-3 py-1.5 text-sm font-semibold transition-colors duration-300 ${i === 0 ? "bg-accent text-foreground" : "text-surface hover:bg-primary-light"}`}
               >
                 {n.label}
               </Link>

@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import type { Store } from "@/lib/catalog/types";
 
 export default function StoreFinder({ stores }: { stores: Store[] }) {
@@ -33,7 +34,10 @@ export default function StoreFinder({ stores }: { stores: Store[] }) {
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {filtered.map((s) => (
-            <li key={s.slug} className="rounded-xl border border-border bg-surface p-4">
+            <li
+              key={s.slug}
+              className="rounded-xl border border-border bg-surface p-4 transition duration-300 hover:border-primary hover:shadow-md"
+            >
               <p className="font-bold text-primary-dark">{s.name}</p>
               <p className="text-sm font-semibold text-primary-light">{s.city}</p>
               <p className="mt-1 text-sm text-muted">{s.address}</p>
@@ -49,9 +53,10 @@ export default function StoreFinder({ stores }: { stores: Store[] }) {
                   href={s.mapLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-surface"
+                  className="group mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-surface transition duration-300 hover:bg-primary-light hover:shadow-md"
                 >
-                  View on Map →
+                  View on Map
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               )}
             </li>

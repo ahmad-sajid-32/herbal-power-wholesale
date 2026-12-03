@@ -9,9 +9,14 @@ export default function ProductVisual({
 }) {
   if (image) {
     return (
-      <div className={`flex w-full items-center justify-center overflow-hidden bg-primary-soft ${large ? "h-64" : "h-36"}`}>
+      <div className={`group/visual flex w-full items-center justify-center overflow-hidden bg-primary-soft ${large ? "h-64" : "h-36"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- catalog images are CMS-managed paths served from /public */}
-        <img src={image} alt={name} className="h-full w-full object-cover" loading="lazy" />
+        <img
+          src={image}
+          alt={name}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover/visual:scale-105"
+          loading="lazy"
+        />
       </div>
     );
   }

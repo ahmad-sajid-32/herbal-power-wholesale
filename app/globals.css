@@ -15,3 +15,30 @@
 }
 html,body{overflow-x:clip} body{background:var(--background);color:var(--foreground);font-family:Arial,Helvetica,sans-serif}
 main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Motion system ---------- */
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.animate-fade-up{animation:fade-up .7s cubic-bezier(.22,.61,.36,1) both}
+.animate-fade-in{animation:fade-in .8s ease both}
+.kenburns{animation:kenburns 7s ease-out forwards}
+
+/* Scroll-reveal (driven by components/Reveal.tsx IntersectionObserver) */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+/* Primary nav: animated underline that grows from the left */
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:.3rem;height:2px;border-radius:9999px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-link:hover::after,.nav-link:focus-visible::after{transform:scaleX(1)}
+
+/* FAQ accordion: hide the native marker (a Lucide chevron is rendered instead) */
+details.faq>summary{list-style:none}
+details.faq>summary::-webkit-details-marker{display:none}
+
+@media (prefers-reduced-motion: reduce){
+ .kenburns,.animate-fade-up,.animate-fade-in{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
