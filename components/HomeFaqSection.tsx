@@ -5,9 +5,11 @@ import type { Faq } from "@/lib/catalog/types";
 import Reveal from "@/components/Reveal";
 
 /**
- * Full FAQ accordion section for the home page (moved out of the old
- * BottomCards FAQ card). Uses the same details/summary accordion pattern
- * as app/faqs/page.tsx — that page stays untouched.
+ * FAQ accordion section for the home page (moved out of the old BottomCards
+ * FAQ card). The home page passes only the first 6 FAQs; the full list lives
+ * on /faqs, linked by the "View All FAQs" button below the accordion. Uses
+ * the same details/summary accordion pattern as app/faqs/page.tsx — that
+ * page stays untouched.
  */
 export default function HomeFaqSection({ faqs }: { faqs: Faq[] }) {
   if (faqs.length === 0) return null;
@@ -46,16 +48,25 @@ export default function HomeFaqSection({ faqs }: { faqs: Faq[] }) {
         </Reveal>
 
         <Reveal delay={150}>
-          <p className="mt-7 text-center text-muted">
-            {home.faqSection.contactPrompt}{" "}
+          <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
             <Link
-              href={home.faqSection.contactHref}
-              className="group inline-flex items-center gap-1.5 font-semibold text-primary transition-colors duration-300 hover:text-primary-light"
+              href="/faqs"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 font-bold text-surface shadow-md transition duration-300 hover:bg-primary-light hover:shadow-xl"
             >
-              {home.faqSection.contactCta}
+              View All FAQs
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-          </p>
+            <p className="text-center text-muted">
+              {home.faqSection.contactPrompt}{" "}
+              <Link
+                href={home.faqSection.contactHref}
+                className="group inline-flex items-center gap-1.5 font-semibold text-primary transition-colors duration-300 hover:text-primary-light"
+              >
+                {home.faqSection.contactCta}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

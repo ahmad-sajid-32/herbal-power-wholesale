@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Package, Sparkles, Tag } from "lucide-react";
+import { ArrowRight, Package, Sparkles, Tag } from "lucide-react";
 import type { Product } from "@/lib/catalog/types";
+import { useSwipe } from "@/lib/useSwipe";
 
 /**
  * Featured-products spotlight carousel (split layout, like hero Prototype B):
@@ -23,6 +24,9 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
     return () => clearInterval(timer);
   }, [paused, products.length]);
 
+  // No on-screen controls by design: touch users swipe, everyone else gets autoplay.
+  const swipe = useSwipe(() => go(i + 1), () => go(i - 1));
+
   if (products.length === 0) return null;
 
   return (
@@ -34,6 +38,7 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      {...swipe}
     >
       <div className="grid">
         {products.map((p, idx) => {
@@ -59,7 +64,7 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
                 </div>
 
                 {/* RIGHT: details on the deep-green panel */}
-                <div className="relative flex flex-col items-start justify-center p-6 pb-16 pt-6 sm:p-8 sm:pb-16 md:p-10 md:pb-16 lg:p-12 lg:pb-16">
+                <div className="relative flex flex-col items-start justify-center p-6 sm:p-8 md:p-10 lg:p-12">
                   <p
                     className={`inline-flex items-center gap-1.5 rounded-full bg-surface/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent ring-1 ring-accent/40 ${
                       active ? "animate-fade-up" : ""
@@ -131,38 +136,6 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
         })}
       </div>
 
-      {/* Arrows: glass buttons at the banner edges (vertically centred on desktop, bottom corners on mobile) */}
-      {products.length > 1 && (
-        <>
-          <button
-            onClick={() => go(i - 1)}
-            aria-label="Previous featured product"
-            className="absolute bottom-4 left-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-primary-dark/35 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-primary-dark/55 md:bottom-auto md:left-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
-          >
-            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-          </button>
-          <button
-            onClick={() => go(i + 1)}
-            aria-label="Next featured product"
-            className="absolute bottom-4 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-primary-dark/35 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-primary-dark/55 md:bottom-auto md:right-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
-          >
-            <ChevronRight className="h-6 w-6" aria-hidden="true" />
-          </button>
-
-          {/* Dots: bottom-centre on mobile; bottom-right of the details panel on desktop */}
-          <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-2 md:inset-x-auto md:bottom-6 md:right-10 lg:right-12">
-            {products.map((p, idx) => (
-              <button
-                key={p.slug}
-                onClick={() => go(idx)}
-                aria-label={`Go to featured product ${idx + 1}: ${p.name}`}
-                aria-current={idx === i}
-                className={`h-2.5 rounded-full transition-all duration-500 ${idx === i ? "w-8 bg-accent" : "w-2.5 bg-surface/50 hover:bg-surface/80"}`}
-              />
-            ))}
-          </div>
-        </>
-      )}
     </section>
   );
 }

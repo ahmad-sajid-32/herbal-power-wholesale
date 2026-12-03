@@ -90,8 +90,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FAQ section: full accordion, moved out of the old cards row */}
-      <HomeFaqSection faqs={faqs} />
+      {/* FAQ section: first 6 FAQs only (full list of 14 lives on /faqs) */}
+      <HomeFaqSection faqs={faqs.slice(0, 6)} />
     </div>
   );
 }

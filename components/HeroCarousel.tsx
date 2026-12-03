@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import type { HeroSlide } from "@/lib/catalog/types";
+import { useSwipe } from "@/lib/useSwipe";
 
 export default function HeroCarousel({
   slides,
@@ -24,6 +25,8 @@ export default function HeroCarousel({
   }, [paused, slides.length]);
 
   const s = slides[i];
+  // No on-screen controls by design: touch users swipe, everyone else gets autoplay.
+  const swipe = useSwipe(() => go(i + 1), () => go(i - 1));
 
   return (
     <section
@@ -34,6 +37,7 @@ export default function HeroCarousel({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      {...swipe}
     >
       {/* Slide backgrounds: all slides stacked full-bleed, active one crossfades in with a slow Ken Burns zoom */}
       {slides.map((sl, idx) => (
@@ -55,7 +59,7 @@ export default function HeroCarousel({
       <div aria-hidden="true" className="hero-scrim absolute inset-0 hidden md:block" />
 
       {/* Slide content: keyed by slide so each change replays the staggered fade-up */}
-      <div key={s.id} className="relative z-10 w-full px-4 pb-28 pt-14 sm:px-6 md:pb-16 md:pl-24 md:pt-16 lg:pl-28 lg:pr-10 2xl:pl-32 2xl:pr-16">
+      <div key={s.id} className="relative z-10 w-full px-4 pb-20 pt-14 sm:px-6 md:pb-16 md:pt-16 lg:px-10 2xl:px-16">
         <div className="max-w-2xl">
           <p className="animate-fade-up text-xs font-bold uppercase tracking-[0.25em] text-accent md:text-sm">
             {eyebrow}
@@ -108,34 +112,6 @@ export default function HeroCarousel({
         </div>
       </div>
 
-      {/* Arrows: minimal glass buttons at the far edges — bottom corners on mobile, vertically centred on desktop */}
-      <button
-        onClick={() => go(i - 1)}
-        aria-label="Previous slide"
-        className="absolute bottom-16 left-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-surface/15 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-surface/30 md:bottom-auto md:left-5 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2 lg:left-8"
-      >
-        <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-      </button>
-      <button
-        onClick={() => go(i + 1)}
-        aria-label="Next slide"
-        className="absolute bottom-16 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-surface/15 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-surface/30 md:bottom-auto md:right-5 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2 lg:right-8"
-      >
-        <ChevronRight className="h-6 w-6" aria-hidden="true" />
-      </button>
-
-      {/* Dots: the active one widens into a gold progress pill */}
-      <div className="absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-2">
-        {slides.map((sl, idx) => (
-          <button
-            key={sl.id}
-            onClick={() => go(idx)}
-            aria-label={`Go to slide ${idx + 1}`}
-            aria-current={idx === i}
-            className={`h-2.5 rounded-full transition-all duration-500 ${idx === i ? "w-8 bg-accent" : "w-2.5 bg-surface/50 hover:bg-surface/80"}`}
-          />
-        ))}
-      </div>
     </section>
   );
 }
