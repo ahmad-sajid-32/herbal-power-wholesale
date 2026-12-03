@@ -20,8 +20,23 @@ const stockPill: Record<Product["stockStatus"], string> = {
  * deep-green gradient overlay at the bottom carrying the details in white.
  * The details fade up from below when the card scrolls into view
  * (see CardDetails). Used by the home grid and the /products catalog.
+ *
+ * Variants: "grid" (default) is the standard tall card used by the home grid,
+ * the /products catalog and related products. "carousel" is a visibly shorter
+ * card used only by the home-page ProductCarousel (Ahmad asked for lower card
+ * heights there, Dec 2026); every other class is identical.
  */
-export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+export default function ProductCard({
+  product,
+  index = 0,
+  variant = "grid",
+}: {
+  product: Product;
+  index?: number;
+  variant?: "grid" | "carousel";
+}) {
+  const aspectClass =
+    variant === "carousel" ? "aspect-[4/5] sm:aspect-[5/6] lg:aspect-[10/13]" : "aspect-[3/4.8] sm:aspect-[4/4.6]";
   const initials = product.name
     .replace("Herbal ", "")
     .split(" ")
@@ -32,7 +47,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
     <Link
       href={`/products/${product.slug}`}
       aria-label={`View details of ${product.name}`}
-      className="group relative block aspect-[3/4.8] w-full min-w-0 overflow-hidden rounded-2xl bg-primary-dark shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:aspect-[4/4.6]"
+      className={`group relative block ${aspectClass} w-full min-w-0 overflow-hidden rounded-2xl bg-primary-dark shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl`}
     >
       {product.image ? (
         // eslint-disable-next-line @next/next/no-img-element -- catalog images are CMS-managed paths served from /public

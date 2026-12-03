@@ -3,9 +3,11 @@ import { ArrowRight, LayoutGrid } from "lucide-react";
 import { catalog } from "@/lib/catalog";
 import home from "@/data/home.json";
 import HeroCarousel from "@/components/HeroCarousel";
-import FeaturedSpotlight from "@/components/FeaturedSpotlight";
-import ProductCard from "@/components/ProductCard";
-import QuickLinks from "@/components/QuickLinks";
+// Rendering paused per Ahmad, Dec 2026 — replaced by ProductCarousel below:
+// import FeaturedSpotlight from "@/components/FeaturedSpotlight";
+// import ProductCard from "@/components/ProductCard";
+// import QuickLinks from "@/components/QuickLinks";
+import ProductCarousel from "@/components/ProductCarousel";
 import TrustBar from "@/components/TrustBar";
 import BottomCards from "@/components/BottomCards";
 import HomeFaqSection from "@/components/HomeFaqSection";
@@ -19,12 +21,12 @@ export default async function Home() {
     catalog.getFaqs(),
     catalog.getSiteConfig(),
   ]);
-  const featuredProducts = products.filter((p) => p.featured);
+  // const featuredProducts = products.filter((p) => p.featured); // paused with the spotlight render below
   return (
     <div>
       <HeroCarousel slides={slides} badges={siteConfig.heroBadges} eyebrow={siteConfig.brandName} />
 
-      {/* Products section: full viewport width — spotlight carousel + full catalog grid, no sidebar */}
+      {/* Products section: full viewport width — product carousel + quick-link rail (see ProductCarousel) */}
       <section aria-labelledby="products-heading" className="w-full px-4 py-10 sm:px-6 lg:px-10 lg:py-12 2xl:px-16">
         <Reveal>
           <div className="mb-6">
@@ -53,35 +55,48 @@ export default async function Home() {
           </p>
         ) : (
           <>
-            <Reveal>
-              <FeaturedSpotlight products={featuredProducts} />
-            </Reveal>
+            {/*
+              Rendering paused per Ahmad, Dec 2026 — replaced by ProductCarousel:
+              the FeaturedSpotlight, the full products grid and the bottom
+              View All button are not rendered for now. The components and data
+              are kept intact; uncomment to restore.
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
-              {products.map((p, idx) => (
-                <Reveal key={p.slug} delay={(idx % 4) * 70} className="flex">
-                  <ProductCard product={p} index={idx} />
-                </Reveal>
-              ))}
-            </div>
+              <Reveal>
+                <FeaturedSpotlight products={featuredProducts} />
+              </Reveal>
 
-            <Reveal className="mt-8 text-center">
-              <Link
-                href="/products"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-surface shadow-md transition duration-300 hover:bg-primary-light hover:shadow-xl"
-              >
-                {home.viewAllLabel}
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </Reveal>
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+                {products.map((p, idx) => (
+                  <Reveal key={p.slug} delay={(idx % 4) * 70} className="flex">
+                    <ProductCard product={p} index={idx} />
+                  </Reveal>
+                ))}
+              </div>
+
+              <Reveal className="mt-8 text-center">
+                <Link
+                  href="/products"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-surface shadow-md transition duration-300 hover:bg-primary-light hover:shadow-xl"
+                >
+                  {home.viewAllLabel}
+                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </Reveal>
+            */}
+            <ProductCarousel products={products} />
           </>
         )}
       </section>
 
-      {/* Quick links: their own full-width section below the products section */}
-      <div className="w-full px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
-        <QuickLinks />
-      </div>
+      {/*
+        Rendering paused per Ahmad, Dec 2026 — the standalone QuickLinks section
+        is not rendered: its three cards now live in the ProductCarousel rail.
+        The QuickLinks component is kept intact; uncomment to restore.
+
+        <div className="w-full px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
+          <QuickLinks />
+        </div>
+      */}
 
       {/* Combined section: full-width trust band, two action cards overlapping its bottom edge */}
       <section className="relative">

@@ -60,6 +60,11 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
    clearly visible in the upper half: fully transparent from 55% up, ramping to
    near-solid behind the text block at the bottom (90%+ over the bottom 24%). */
 .card-overlay{background:linear-gradient(to top,color-mix(in srgb,var(--primary-dark) 96%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 90%,transparent) 24%,color-mix(in srgb,var(--primary-dark) 72%,transparent) 36%,color-mix(in srgb,var(--primary-dark) 38%,transparent) 46%,transparent 55%)}
+/* Horizontally scrolling tracks (home product carousel): native swipe/scroll
+   works, but the scrollbar itself stays hidden */
+.scrollbar-hide{scrollbar-width:none;-ms-overflow-style:none}
+.scrollbar-hide::-webkit-scrollbar{display:none}
+
 /* Card details rise from below the card's bottom edge on scroll into view (driven by components/CardDetails.tsx) */
 .card-details{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
 .card-details.is-visible{opacity:1;transform:translateY(0)}
