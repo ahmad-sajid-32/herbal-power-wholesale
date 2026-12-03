@@ -1,0 +1,93 @@
+export interface Product {
+  slug: string;
+  name: string;
+  urduName?: string;
+  category: string;
+  price: number;
+  unit: string;
+  size: string;
+  image?: string;
+  gallery: string[];
+  shortBenefit: string;
+  description: string;
+  ingredients: string;
+  usage: string;
+  drapRegNo?: string;
+  stockStatus: "in-stock" | "low-stock" | "out-of-stock";
+  moq: number;
+  featured: boolean;
+  active: boolean;
+}
+
+export interface Category {
+  slug: string;
+  name: string;
+}
+
+export interface HeroSlide {
+  id: string;
+  headline: string;
+  subHeadline: string;
+  urduCallout?: string;
+  ctaLabel: string;
+  ctaHref: string;
+  featuredProductSlugs: string[];
+  badges: string[];
+  /** CMS-managed slide imagery — client can swap these without code changes. */
+  imageDesktop: string;
+  imageMobile: string;
+}
+
+export interface Store {
+  slug: string;
+  city: string;
+  name: string;
+  address: string;
+  phone: string;
+  mapLink?: string;
+}
+
+export interface RegulatoryDocument {
+  slug: string;
+  title: string;
+  pdf?: string;
+  issuingBody: string;
+}
+
+export interface VideoItem {
+  slug: string;
+  title: string;
+  youtubeId?: string;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export interface SocialLink {
+  platform: string;
+  label: string;
+  url: string;
+}
+
+export interface SiteConfig {
+  brandName: string;
+  tagline: string;
+  logoDesktop: string;
+  logoMobile: string;
+  logoIcon: string;
+  socials: SocialLink[];
+}
+
+export interface CatalogAdapter {
+  getProducts(): Promise<Product[]>;
+  getProductBySlug(slug: string): Promise<Product | undefined>;
+  getCategories(): Promise<Category[]>;
+  getHeroSlides(): Promise<HeroSlide[]>;
+  getStores(): Promise<Store[]>;
+  getDocuments(): Promise<RegulatoryDocument[]>;
+  getVideos(): Promise<VideoItem[]>;
+  getFaqs(): Promise<Faq[]>;
+  getSiteConfig(): Promise<SiteConfig>;
+}

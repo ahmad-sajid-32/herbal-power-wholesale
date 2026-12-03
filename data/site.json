@@ -1,0 +1,56 @@
+{
+  "slug": "site",
+  "brand": "Herbal Power Wholesale",
+  "tagline": "Trusted by Professionals",
+  "footerTagline": "Your Trusted Partner in Herbal Wellness",
+  "searchPlaceholder": "Search Products, Cities or Documents...",
+  "supportHours": "9AM \u2013 6PM",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Find a Store",
+      "href": "/find-a-store"
+    },
+    {
+      "label": "Regulatory Documents",
+      "href": "/documents"
+    },
+    {
+      "label": "Video Library",
+      "href": "/videos"
+    },
+    {
+      "label": "FAQs",
+      "href": "/faqs"
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Facebook",
+      "href": "#"
+    },
+    {
+      "label": "YouTube",
+      "href": "#"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "#"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "#"
+    }
+  ]
+}

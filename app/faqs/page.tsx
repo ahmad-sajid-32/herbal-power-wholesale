@@ -1,0 +1,3 @@
+import {catalog} from "@/lib/catalog";
+export const metadata={title:"FAQs — Herbal Power Wholesale"};
+export default async function FaqsPage(){const faqs=await catalog.getFaqs(); return <div className="mx-auto max-w-5xl px-4 py-8"><h1 className="text-3xl font-extrabold text-primary-dark">Frequently Asked Questions</h1><div className="mt-6 space-y-3">{faqs.map(f=><details key={f.question} className="rounded-xl border border-border bg-surface p-4"><summary className="cursor-pointer font-bold text-primary">{f.question}</summary><p className="mt-2 text-muted">{f.answer}</p></details>)}</div></div>}
