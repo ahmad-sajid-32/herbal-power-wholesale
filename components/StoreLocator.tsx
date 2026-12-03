@@ -34,7 +34,7 @@ function DirectionsAction({ store, onDark = false }: { store: Store; onDark?: bo
   );
 }
 
-export default function StoreLocator({ stores }: { stores: Store[] }) {
+export default function StoreLocator({ stores, heroImage }: { stores: Store[]; heroImage: string }) {
   const [q, setQ] = useState("");
   const [selectedSlug, setSelectedSlug] = useState<string>(stores[0]?.slug ?? "");
 
@@ -61,8 +61,13 @@ export default function StoreLocator({ stores }: { stores: Store[] }) {
   return (
     <div>
       {/* Banner: title, subtitle and the live search bar */}
-      <section className="page-hero">
-        <div className="w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
+      <section className="page-hero relative overflow-hidden">
+        {/* Storefront image on the right, dissolving into the green on its left edge */}
+        <div aria-hidden="true" className="img-fade-left pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block lg:w-[42%]">
+          <img src={heroImage} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-primary/20" />
+        </div>
+        <div className="relative w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
           <Reveal>
             <h1 className="font-serif text-4xl font-bold text-cream sm:text-5xl">Find a Store</h1>
             <div aria-hidden="true" className="mt-4 h-[3px] w-44 rounded-full bg-accent" />

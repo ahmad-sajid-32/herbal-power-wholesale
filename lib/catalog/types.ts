@@ -86,6 +86,8 @@ export interface SiteConfig {
   tagline: string;
   /** Trust badges shared by every hero slide (kept in site config so all slides stay consistent). */
   heroBadges: string[];
+  /** Right-side image for the Find a Store banner (fades into the green). */
+  storesHeroImage: string;
   logoDesktop: string;
   logoMobile: string;
   logoIcon: string;

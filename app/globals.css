@@ -50,7 +50,7 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
    soft botanical radial glows plus a gold radial glow at the top-right */
 .cta-bg{background:radial-gradient(34rem 16rem at 88% -4rem,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),radial-gradient(60rem 22rem at 50% -6rem,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),radial-gradient(40rem 18rem at 8% 115%,color-mix(in srgb,var(--cream) 7%,transparent),transparent 70%),linear-gradient(115deg,var(--primary) 0%,var(--primary-dark) 78%)}
 /* CTA banner photo blend: the image's left edge fades into the banner green (no hard seam) */
-.cta-img-mask{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%);mask-image:linear-gradient(to right,transparent 0,#000 26%)}
+.cta-img-mask,.img-fade-left{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%);mask-image:linear-gradient(to right,transparent 0,#000 26%)}
 
 /* Subpage hero band (products catalog): deep-green gradient with a soft gold glow top-right */
 .page-hero{background:radial-gradient(38rem 15rem at 86% -4rem,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(44rem 16rem at 6% 120%,color-mix(in srgb,var(--cream) 6%,transparent),transparent 70%),linear-gradient(115deg,var(--primary) 0%,var(--primary-dark) 82%)}

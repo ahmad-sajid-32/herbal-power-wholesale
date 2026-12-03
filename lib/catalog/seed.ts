@@ -105,6 +105,7 @@ export const siteConfig: SiteConfig = {
   brandName: cmsSiteConfig.brand.name,
   tagline: cmsSiteConfig.brand.tagline,
   heroBadges: cmsSiteConfig.heroBadges as string[],
+  storesHeroImage: cmsSiteConfig.storesHeroImage,
   logoDesktop: cmsSiteConfig.brand.logoDesktop,
   logoMobile: cmsSiteConfig.brand.logoMobile,
   logoIcon: cmsSiteConfig.brand.logoIcon,

@@ -49,3 +49,4 @@ next-env.d.ts
 /app/favicon.ico
 
 /app/fonts/*.woff2
+/public/images/stores-hero.jpg
