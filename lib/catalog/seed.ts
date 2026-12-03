@@ -45,8 +45,7 @@ export const products: Product[] = [
   base({ slug: "nigo-clove-oil", name: "Nigo Clove Oil", category: "Herbal Oils", shortBenefit: "Traditional clove oil — 1x1x1 pack.", size: "7ml", featured: true }),
   base({ slug: "herbal-liver-care", name: "Herbal Liver Care", category: "Liver Care", shortBenefit: "Daily support for healthy liver function.", featured: true }),
   base({ slug: "herbal-sugar-control", name: "Herbal Sugar Control", category: "Sugar Care", shortBenefit: "Helps practitioners support balanced sugar routines." }),
-  // Immunity Boost has no in-context gallery shot yet, so its gallery is 2 photos.
-  base({ slug: "herbal-immunity-boost", name: "Herbal Immunity Boost", category: "Immunity", shortBenefit: "Herbal support for everyday immunity.", gallery: ["/images/products/herbal-immunity-boost.jpg", "/images/products/herbal-immunity-boost-gallery-2.jpg"] }),
+  base({ slug: "herbal-immunity-boost", name: "Herbal Immunity Boost", category: "Immunity", shortBenefit: "Herbal support for everyday immunity." }),
   base({ slug: "herbal-weight-balance", name: "Herbal Weight Balance", category: "Weight Care", shortBenefit: "Supports a balanced weight-management routine." }),
   base({ slug: "herbal-joint-support", name: "Herbal Joint Support", category: "Joint Care", shortBenefit: "Support for comfortable joints and mobility." }),
 ];
