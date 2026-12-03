@@ -38,13 +38,13 @@ const base = (
 };
 
 export const products: Product[] = [
-  base({ slug: "herbal-liver-care", name: "Herbal Liver Care", category: "Liver Care", shortBenefit: "Daily support for healthy liver function.", featured: true }),
-  base({ slug: "herbal-sugar-control", name: "Herbal Sugar Control", category: "Sugar Care", shortBenefit: "Helps practitioners support balanced sugar routines.", featured: true }),
-  base({ slug: "herbal-immunity-boost", name: "Herbal Immunity Boost", category: "Immunity", shortBenefit: "Herbal support for everyday immunity.", featured: true }),
-  base({ slug: "herbal-weight-balance", name: "Herbal Weight Balance", category: "Weight Care", shortBenefit: "Supports a balanced weight-management routine.", featured: true }),
-  base({ slug: "herbal-joint-support", name: "Herbal Joint Support", category: "Joint Care", shortBenefit: "Support for comfortable joints and mobility.", featured: true }),
   base({ slug: "alginis-plus", name: "Alginis Plus", category: "Muscles Wellness", shortBenefit: "For Muscles Wellness.", size: "7ml", price: 300, featured: true }),
   base({ slug: "nigo-clove-oil", name: "Nigo Clove Oil", category: "Herbal Oils", shortBenefit: "Traditional clove oil — 1x1x1 pack.", size: "7ml", featured: true }),
+  base({ slug: "herbal-liver-care", name: "Herbal Liver Care", category: "Liver Care", shortBenefit: "Daily support for healthy liver function.", featured: true }),
+  base({ slug: "herbal-sugar-control", name: "Herbal Sugar Control", category: "Sugar Care", shortBenefit: "Helps practitioners support balanced sugar routines." }),
+  base({ slug: "herbal-immunity-boost", name: "Herbal Immunity Boost", category: "Immunity", shortBenefit: "Herbal support for everyday immunity." }),
+  base({ slug: "herbal-weight-balance", name: "Herbal Weight Balance", category: "Weight Care", shortBenefit: "Supports a balanced weight-management routine." }),
+  base({ slug: "herbal-joint-support", name: "Herbal Joint Support", category: "Joint Care", shortBenefit: "Support for comfortable joints and mobility." }),
 ];
 
 export const categories: Category[] = [

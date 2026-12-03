@@ -3,8 +3,9 @@ import { ArrowRight, LayoutGrid } from "lucide-react";
 import { catalog } from "@/lib/catalog";
 import home from "@/data/home.json";
 import HeroCarousel from "@/components/HeroCarousel";
+import FeaturedSpotlight from "@/components/FeaturedSpotlight";
 import ProductCard from "@/components/ProductCard";
-import SidebarCards from "@/components/SidebarCards";
+import QuickLinks from "@/components/QuickLinks";
 import TrustBar from "@/components/TrustBar";
 import BottomCards from "@/components/BottomCards";
 import Reveal from "@/components/Reveal";
@@ -16,48 +17,70 @@ export default async function Home() {
     catalog.getFaqs(),
     catalog.getSiteConfig(),
   ]);
-  const catalogProducts = products.filter((p) => !["alginis-plus", "nigo-clove-oil"].includes(p.slug));
+  const featuredProducts = products.filter((p) => p.featured);
   return (
     <div>
       <HeroCarousel slides={slides} badges={siteConfig.heroBadges} eyebrow={siteConfig.brandName} />
-      <Reveal>
-        <div className="grid w-full grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-10 2xl:px-16">
-          <section aria-labelledby="products-heading" className="min-w-0">
-            <div className="mb-4">
-              <div className="flex items-center justify-between gap-3">
-                <h2 id="products-heading" className="flex items-center gap-3 text-xl font-extrabold text-primary">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft">
-                    <LayoutGrid className="h-5 w-5 text-primary" aria-hidden="true" />
-                  </span>
-                  {home.productsHeading}
-                </h2>
-                <Link
-                  href="/products"
-                  className="group inline-flex shrink-0 items-center gap-1.5 font-semibold text-primary transition-colors duration-300 hover:text-primary-light"
-                >
-                  {home.viewAllLabel}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-              </div>
-              <div aria-hidden="true" className="mt-3 h-1 w-14 rounded-full bg-accent" />
+
+      {/* Products section: full viewport width — spotlight carousel + full catalog grid, no sidebar */}
+      <section aria-labelledby="products-heading" className="w-full px-4 py-10 sm:px-6 lg:px-10 lg:py-12 2xl:px-16">
+        <Reveal>
+          <div className="mb-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="products-heading" className="flex items-center gap-3 text-xl font-extrabold text-primary sm:text-2xl">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft">
+                  <LayoutGrid className="h-5 w-5 text-primary" aria-hidden="true" />
+                </span>
+                {home.productsHeading}
+              </h2>
+              <Link
+                href="/products"
+                className="group inline-flex shrink-0 items-center gap-1.5 font-semibold text-primary transition-colors duration-300 hover:text-primary-light"
+              >
+                {home.viewAllLabel}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
             </div>
-            {catalogProducts.length === 0 ? (
-              <p role="status" className="rounded-xl bg-surface p-6 text-muted">
-                No products are available yet.
-              </p>
-            ) : (
-              <div className="flex gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
-                {catalogProducts.map((p, idx) => (
-                  <Reveal key={p.slug} delay={idx * 70} className="flex min-w-44 lg:min-w-0">
-                    <ProductCard product={p} />
-                  </Reveal>
-                ))}
-              </div>
-            )}
-          </section>
-          <SidebarCards />
-        </div>
-      </Reveal>
+            <div aria-hidden="true" className="mt-3 h-1 w-14 rounded-full bg-accent" />
+          </div>
+        </Reveal>
+
+        {products.length === 0 ? (
+          <p role="status" className="rounded-xl bg-surface p-6 text-muted">
+            No products are available yet.
+          </p>
+        ) : (
+          <>
+            <Reveal>
+              <FeaturedSpotlight products={featuredProducts} />
+            </Reveal>
+
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+              {products.map((p, idx) => (
+                <Reveal key={p.slug} delay={(idx % 4) * 70} className="flex">
+                  <ProductCard product={p} />
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="mt-8 text-center">
+              <Link
+                href="/products"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-surface shadow-md transition duration-300 hover:bg-primary-light hover:shadow-xl"
+              >
+                {home.viewAllLabel}
+                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </>
+        )}
+      </section>
+
+      {/* Quick links: their own full-width section below the products section */}
+      <div className="w-full px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
+        <QuickLinks />
+      </div>
+
       <div className="w-full space-y-6 px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
         <Reveal>
           <TrustBar />

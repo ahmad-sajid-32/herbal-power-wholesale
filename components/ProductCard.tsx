@@ -5,7 +5,7 @@ import ProductVisual from "./ProductVisual";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group flex w-full min-w-44 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl">
+    <article className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl">
       <ProductVisual name={product.name} image={product.image} />
       <div className="flex flex-1 flex-col gap-1 p-3">
         <h3 className="font-bold text-primary-dark transition-colors duration-300 group-hover:text-primary">{product.name}</h3>

@@ -37,6 +37,10 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
 .hero-scrim{background:linear-gradient(to right,color-mix(in srgb,var(--primary-dark) 96%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 84%,transparent) 38%,color-mix(in srgb,var(--primary-dark) 38%,transparent) 60%,transparent 78%)}
 .hero-scrim-mobile{background:linear-gradient(to top,color-mix(in srgb,var(--primary-dark) 95%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 80%,transparent) 48%,color-mix(in srgb,var(--primary-dark) 58%,transparent) 100%)}
 
+/* Featured spotlight banner: deep-green gradient + soft cream radial glow behind the product image */
+.spotlight-bg{background:linear-gradient(120deg,var(--primary-dark) 0%,var(--primary) 58%,var(--primary-light) 135%)}
+.spotlight-glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--cream) 38%,transparent) 0%,color-mix(in srgb,var(--accent) 14%,transparent) 55%,transparent 100%)}
+
 /* FAQ accordion: hide the native marker (a Lucide chevron is rendered instead) */
 details.faq>summary{list-style:none}
 details.faq>summary::-webkit-details-marker{display:none}
