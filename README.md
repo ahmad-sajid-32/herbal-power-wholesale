@@ -93,3 +93,6 @@ Static page text lives in JSON files under `data/` — edit the JSON, not the co
 - Product and hero imagery was generated for this preview from the client's reference design.
 - Design tokens live in `app/globals.css`; components use token classes only
   (`bg-primary`, `text-accent`, `bg-cream`, ...), never raw hex values.
+- Urdu text uses **Noto Nastaliq Urdu**, self-hosted via `next/font/local`
+  (`app/fonts/`, restored from its `.b64` copy by the same decode hook as the images)
+  with line-height 2 so the Nastaliq script never clips.

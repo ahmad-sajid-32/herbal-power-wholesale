@@ -20,7 +20,7 @@ export default function HeroCarousel({slides,products}:{slides:HeroSlide[];produ
      <Link href={s.ctaHref} className="inline-block rounded-full bg-primary px-6 py-3 font-bold text-surface">{s.ctaLabel} →</Link></div>
    </div>
    <div className="grid grid-cols-2 gap-3">{s.featuredProductSlugs.map(slug=>{const p=products.find(x=>x.slug===slug); return p?<div key={slug} className="overflow-hidden rounded-xl bg-surface shadow"><ProductVisual name={p.name} image={p.image}/><p className="p-2 text-center text-sm font-bold text-primary">{p.name}</p></div>:null})}</div>
-   <div className="text-center">{s.urduCallout&&<p dir="rtl" lang="ur" className="rounded-2xl bg-primary px-4 py-4 text-xl font-bold leading-relaxed text-accent">{s.urduCallout}</p>}
+   <div className="text-center">{s.urduCallout&&<p dir="rtl" lang="ur" className="rounded-2xl bg-primary px-4 py-4 font-urdu text-xl font-bold leading-[2] text-accent">{s.urduCallout}</p>}
     <div aria-hidden="true" className="mt-4 text-6xl">👨‍⚕️</div><p className="text-sm font-semibold text-primary">Trusted by practitioners</p></div>
   </div>
   <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-3">
