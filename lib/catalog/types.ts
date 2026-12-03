@@ -62,6 +62,8 @@ export interface RegulatoryDocument {
   title: string;
   pdf?: string;
   issuingBody: string;
+  /** Optional one-line summary shown under the title in the documents library. */
+  description?: string;
 }
 
 export interface VideoItem {
