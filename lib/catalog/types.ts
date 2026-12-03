@@ -7,6 +7,8 @@ export interface Product {
   unit: string;
   size: string;
   image?: string;
+  /** Photo gallery for the detail page, main image first. Supplied by the CMS
+   *  when one is connected; the seed adapter lists the generated set. */
   gallery: string[];
   shortBenefit: string;
   description: string;

@@ -4,13 +4,13 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   ChevronDown,
   ChevronRight,
 } from "lucide-react";
 import { catalog } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "@/components/ProductActions";
+import ProductGallery from "@/components/ProductGallery";
 import ProductVisual from "@/components/ProductVisual";
 
 export async function generateStaticParams() {
@@ -97,22 +97,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-12">
-        {/* Gallery panel — one image per product in the catalog (no thumbnail strip) */}
+        {/* Gallery — main photo + thumbnail strip from the product's gallery */}
         <div className="self-start lg:sticky lg:top-6">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
-            {p.image ? (
-              // eslint-disable-next-line @next/next/no-img-element -- catalog images are CMS-managed paths served from /public
-              <img src={p.image} alt={p.name} className="aspect-square w-full object-cover" />
-            ) : (
+          {p.gallery.length > 0 ? (
+            <ProductGallery images={p.gallery} name={p.name} drapRegNo={p.drapRegNo} />
+          ) : (
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
               <ProductVisual name={p.name} large />
-            )}
-            {p.drapRegNo && (
-              <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold text-primary-dark shadow-md backdrop-blur">
-                <BadgeCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-                DRAP Registered
-              </span>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Buy panel */}
