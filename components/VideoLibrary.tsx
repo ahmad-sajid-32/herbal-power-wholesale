@@ -17,7 +17,7 @@ const ALL = "all";
  * when the data carries a duration. The player iframe mounts only while
  * the modal is open, so nothing loads from YouTube before a click.
  */
-export default function VideoLibrary({ videos }: { videos: VideoItem[] }) {
+export default function VideoLibrary({ videos, heroImage }: { videos: VideoItem[]; heroImage?: string }) {
   const [category, setCategory] = useState<string>(ALL);
   const [selected, setSelected] = useState<VideoItem | null>(null);
 
@@ -50,8 +50,14 @@ export default function VideoLibrary({ videos }: { videos: VideoItem[] }) {
   return (
     <div>
       {/* Banner */}
-      <section className="page-hero">
-        <div className="w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
+      <section className="page-hero relative overflow-hidden">
+        {heroImage && (
+          <div aria-hidden="true" className="img-fade-left pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block lg:w-[42%]">
+            <img src={heroImage} alt="" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-primary/20" />
+          </div>
+        )}
+        <div className="relative w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
           <Reveal>
             <h1 className="font-serif text-4xl font-bold text-cream sm:text-5xl">{copy.title}</h1>
             <div aria-hidden="true" className="mt-4 h-[3px] w-44 rounded-full bg-accent" />

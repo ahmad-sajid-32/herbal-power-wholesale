@@ -55,3 +55,5 @@ next-env.d.ts
 /public/images/contact-hero.jpg
 /public/images/portal-hero.jpg
 /public/images/videos/*.jpg
+/public/images/documents-hero.jpg
+/public/images/videos-hero.jpg

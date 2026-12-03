@@ -115,6 +115,8 @@ export const siteConfig: SiteConfig = {
   aboutHeroImage: cmsSiteConfig.aboutHeroImage,
   contactHeroImage: cmsSiteConfig.contactHeroImage,
   portalHeroImage: cmsSiteConfig.portalHeroImage,
+  documentsHeroImage: cmsSiteConfig.documentsHeroImage,
+  videosHeroImage: cmsSiteConfig.videosHeroImage,
   logoDesktop: cmsSiteConfig.brand.logoDesktop,
   logoMobile: cmsSiteConfig.brand.logoMobile,
   logoIcon: cmsSiteConfig.brand.logoIcon,
