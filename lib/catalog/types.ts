@@ -46,7 +46,15 @@ export interface Store {
   name: string;
   address: string;
   phone: string;
-  mapLink?: string;
+  hours?: string;
+  /** Explicit Google Maps link supplied via the CMS. When absent, the store
+   *  card shows a muted "Location link coming soon" fallback instead of a
+   *  directions link. */
+  mapUrl?: string;
+  /** Approximate area-level coordinates for the embedded map. When absent,
+   *  the map panel renders a fallback panel (name, address, call button)
+   *  instead of an iframe. */
+  coordinates?: { lat: number; lng: number };
 }
 
 export interface RegulatoryDocument {
