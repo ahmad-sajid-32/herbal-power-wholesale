@@ -58,7 +58,7 @@ export default async function Home() {
             <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
               {products.map((p, idx) => (
                 <Reveal key={p.slug} delay={(idx % 4) * 70} className="flex">
-                  <ProductCard product={p} />
+                  <ProductCard product={p} index={idx} />
                 </Reveal>
               ))}
             </div>

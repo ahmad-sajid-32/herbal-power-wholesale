@@ -5,10 +5,12 @@ import { ArrowRight, ChevronLeft, ChevronRight, Package, Sparkles, Tag } from "l
 import type { Product } from "@/lib/catalog/types";
 
 /**
- * Featured-products spotlight carousel (Prototype C): a wide deep-green banner
- * that crossfades through the catalog's featured products. Slides are stacked
- * in one grid cell so the banner sizes to the tallest slide; only the active
- * slide is visible/interactive and replays the staggered fade-up.
+ * Featured-products spotlight carousel (split layout, like hero Prototype B):
+ * the product image fills a full-height panel on the LEFT edge to edge, and
+ * the details sit on the deep-green panel on the RIGHT. Slides are stacked in
+ * one grid cell so the banner sizes to the tallest slide; crossfade applies
+ * to the whole slide (image included), the active slide replays the
+ * staggered fade-up on its details, and autoplay pauses on hover/focus.
  */
 export default function FeaturedSpotlight({ products }: { products: Product[] }) {
   const [i, setI] = useState(0);
@@ -44,26 +46,20 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
                 active ? "z-10 opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <div className="grid md:grid-cols-2">
-                {/* Product image on a soft cream radial glow */}
-                <div className="relative flex items-center justify-center overflow-hidden p-6 pb-0 sm:p-8 sm:pb-0 md:p-10 md:pb-10">
-                  <div aria-hidden="true" className="spotlight-glow absolute inset-0" />
-                  <div
-                    aria-hidden="true"
-                    className="absolute h-56 w-56 rounded-full bg-cream/15 blur-2xl sm:h-72 sm:w-72 md:h-80 md:w-80"
+              <div className="grid md:grid-cols-[42%_58%]">
+                {/* LEFT: product image fills its panel edge to edge, full banner height */}
+                <div className="relative h-60 overflow-hidden sm:h-72 md:h-auto md:min-h-[26rem]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- catalog images are CMS-managed paths served from /public */}
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div
-                    className={`relative w-full max-w-md overflow-hidden rounded-3xl shadow-2xl ring-1 ring-surface/25 ${
-                      active ? "animate-fade-up" : ""
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- catalog images are CMS-managed paths served from /public */}
-                    <img src={p.image} alt={p.name} className="h-52 w-full object-cover sm:h-64 md:h-80" loading="lazy" />
-                  </div>
                 </div>
 
-                {/* Copy */}
-                <div className="relative flex flex-col items-start justify-center p-6 pb-16 pt-5 sm:p-8 sm:pb-16 sm:pt-6 md:p-10 md:pl-2">
+                {/* RIGHT: details on the deep-green panel */}
+                <div className="relative flex flex-col items-start justify-center p-6 pb-16 pt-6 sm:p-8 sm:pb-16 md:p-10 md:pb-16 lg:p-12 lg:pb-16">
                   <p
                     className={`inline-flex items-center gap-1.5 rounded-full bg-surface/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent ring-1 ring-accent/40 ${
                       active ? "animate-fade-up" : ""
@@ -135,26 +131,26 @@ export default function FeaturedSpotlight({ products }: { products: Product[] })
         })}
       </div>
 
-      {/* Arrows: glass buttons at the far edges (desktop) / bottom corners (mobile) */}
+      {/* Arrows: glass buttons at the banner edges (vertically centred on desktop, bottom corners on mobile) */}
       {products.length > 1 && (
         <>
           <button
             onClick={() => go(i - 1)}
             aria-label="Previous featured product"
-            className="absolute bottom-4 left-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-surface/15 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-surface/30 md:bottom-auto md:left-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
+            className="absolute bottom-4 left-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-primary-dark/35 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-primary-dark/55 md:bottom-auto md:left-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
           >
             <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>
           <button
             onClick={() => go(i + 1)}
             aria-label="Next featured product"
-            className="absolute bottom-4 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-surface/15 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-surface/30 md:bottom-auto md:right-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
+            className="absolute bottom-4 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-surface/25 bg-primary-dark/35 text-surface shadow-lg backdrop-blur transition duration-300 hover:scale-105 hover:bg-primary-dark/55 md:bottom-auto md:right-4 md:top-1/2 md:h-11 md:w-11 md:-translate-y-1/2"
           >
             <ChevronRight className="h-6 w-6" aria-hidden="true" />
           </button>
 
-          {/* Dots: the active one widens into a gold progress pill */}
-          <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-2 md:bottom-5">
+          {/* Dots: bottom-centre on mobile; bottom-right of the details panel on desktop */}
+          <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-2 md:inset-x-auto md:bottom-6 md:right-10 lg:right-12">
             {products.map((p, idx) => (
               <button
                 key={p.slug}

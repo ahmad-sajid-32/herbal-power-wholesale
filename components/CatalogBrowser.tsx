@@ -7,6 +7,6 @@ export default function CatalogBrowser({products,categories,initialQuery=""}:{pr
   <div className="flex flex-wrap gap-3"><label className="flex-1"><span className="sr-only">Search products</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search products..." className="w-full rounded-full border border-border bg-surface px-4 py-2"/></label>
   <label><span className="sr-only">Category</span><select value={cat} onChange={e=>setCat(e.target.value)} className="rounded-full border border-border bg-surface px-4 py-2"><option value="all">All Categories</option>{categories.map(c=><option key={c.slug} value={c.name}>{c.name}</option>)}</select></label></div>
   {filtered.length===0?<p role="status" className="mt-8 rounded-xl bg-surface p-6 text-center text-muted">No products found. Try a different search or category.</p>
-  :<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((p,idx)=><Reveal key={p.slug} delay={(idx%3)*80} className="flex"><ProductCard product={p}/></Reveal>)}</div>}
+  :<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((p,idx)=><Reveal key={p.slug} delay={(idx%3)*80} className="flex"><ProductCard product={p} index={idx}/></Reveal>)}</div>}
  </div>;
 }
