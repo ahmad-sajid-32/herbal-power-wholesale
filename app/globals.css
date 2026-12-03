@@ -41,6 +41,9 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
 .spotlight-bg{background:linear-gradient(120deg,var(--primary-dark) 0%,var(--primary) 58%,var(--primary-light) 135%)}
 .spotlight-glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--cream) 38%,transparent) 0%,color-mix(in srgb,var(--accent) 14%,transparent) 55%,transparent 100%)}
 
+/* Trust band: deep-green gradient with soft radial botanical glows (accent top, cream low-left) */
+.trust-bg{background:radial-gradient(60rem 22rem at 50% -6rem,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),radial-gradient(40rem 18rem at 10% 115%,color-mix(in srgb,var(--cream) 7%,transparent),transparent 70%),linear-gradient(160deg,var(--primary-dark) 0%,var(--primary) 72%,var(--primary-dark) 135%)}
+
 /* Product card: full-bleed image, deep-green gradient overlay carrying the details */
 .card-overlay{background:linear-gradient(to top,color-mix(in srgb,var(--primary-dark) 95%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 86%,transparent) 36%,color-mix(in srgb,var(--primary-dark) 45%,transparent) 60%,transparent 82%)}
 /* Card details rise from below the card's bottom edge on scroll into view (driven by components/CardDetails.tsx) */

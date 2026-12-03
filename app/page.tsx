@@ -81,14 +81,13 @@ export default async function Home() {
         <QuickLinks />
       </div>
 
-      <div className="w-full space-y-6 px-4 pb-10 sm:px-6 lg:px-10 2xl:px-16">
-        <Reveal>
-          <TrustBar />
-        </Reveal>
-        <Reveal delay={120}>
+      {/* Combined section: full-width trust band, action cards overlapping its bottom edge */}
+      <section className="relative">
+        <TrustBar />
+        <div className="relative z-10 -mt-16 w-full px-4 pb-12 sm:px-6 md:-mt-28 md:pb-16 lg:px-10 2xl:px-16">
           <BottomCards faqs={faqs} />
-        </Reveal>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
