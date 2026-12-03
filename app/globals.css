@@ -46,6 +46,12 @@ main{overflow-x:clip} :focus-visible{outline:3px solid var(--accent);outline-off
 /* Trust band: deep-green gradient with soft radial botanical glows (accent top, cream low-left) */
 .trust-bg{background:radial-gradient(60rem 22rem at 50% -6rem,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),radial-gradient(40rem 18rem at 10% 115%,color-mix(in srgb,var(--cream) 7%,transparent),transparent 70%),linear-gradient(160deg,var(--primary-dark) 0%,var(--primary) 72%,var(--primary-dark) 135%)}
 
+/* CTA banner: deep-green gradient (primary → primary-dark) layered with the trust band's
+   soft botanical radial glows plus a gold radial glow at the top-right */
+.cta-bg{background:radial-gradient(34rem 16rem at 88% -4rem,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),radial-gradient(60rem 22rem at 50% -6rem,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),radial-gradient(40rem 18rem at 8% 115%,color-mix(in srgb,var(--cream) 7%,transparent),transparent 70%),linear-gradient(115deg,var(--primary) 0%,var(--primary-dark) 78%)}
+/* CTA banner photo blend: the image's left edge fades into the banner green (no hard seam) */
+.cta-img-mask{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%);mask-image:linear-gradient(to right,transparent 0,#000 26%)}
+
 /* Product card: full-bleed image, deep-green gradient overlay carrying the details */
 .card-overlay{background:linear-gradient(to top,color-mix(in srgb,var(--primary-dark) 95%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 86%,transparent) 36%,color-mix(in srgb,var(--primary-dark) 45%,transparent) 60%,transparent 82%)}
 /* Card details rise from below the card's bottom edge on scroll into view (driven by components/CardDetails.tsx) */

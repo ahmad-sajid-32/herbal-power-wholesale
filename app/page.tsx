@@ -9,6 +9,7 @@ import QuickLinks from "@/components/QuickLinks";
 import TrustBar from "@/components/TrustBar";
 import BottomCards from "@/components/BottomCards";
 import HomeFaqSection from "@/components/HomeFaqSection";
+import CtaBanner from "@/components/CtaBanner";
 import Reveal from "@/components/Reveal";
 
 export default async function Home() {
@@ -92,6 +93,9 @@ export default async function Home() {
 
       {/* FAQ section: first 6 FAQs only (full list of 14 lives on /faqs) */}
       <HomeFaqSection faqs={faqs.slice(0, 6)} />
+
+      {/* CTA banner: closes the page (replaces the old FAQ "contact us" line) */}
+      {slides[0] && <CtaBanner slide={slides[0]} />}
     </div>
   );
 }

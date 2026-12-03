@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- SVG logos: next/image does not optimise SVG, plain <img> is correct here. */
+/* eslint-disable @next/next/no-img-element -- Art-directed <picture> lockups from CMS paths; explicit width/height below prevents layout shift. */
 import Link from "next/link";
 
 interface LogoProps {
@@ -13,9 +13,11 @@ interface LogoProps {
 }
 
 /**
- * The one logo used by the desktop bar, the mobile bar and the mobile menu.
- * The "color" variant swaps desktop/mobile lockups via <picture>, matching
- * the CMS-configured logo files; "light" uses the cream recolour.
+ * The one logo used by the desktop bar, the mobile bar, the mobile menu and
+ * the footer. Generated PNGs (transparent): "color" renders the full lockup
+ * (1000×333) on sm+ screens and the dedicated mobile emblem (512×542,
+ * brand.logoMobile) at 40px tall below that; "light" uses the cream/gold
+ * lockup (1000×333) for deep-green surfaces.
  */
 export default function Logo({
   brandName,
@@ -29,12 +31,14 @@ export default function Logo({
   return (
     <Link href="/" onClick={onClick} className="flex shrink-0 items-center" aria-label={`${brandName} home`}>
       {variant === "light" ? (
-        <img src={lightSrc} alt={brandName} className={imgClassName} />
+        <img src={lightSrc} alt={brandName} width={1000} height={333} className={imgClassName} />
       ) : (
-        <picture>
-          <source media="(max-width: 639px)" srcSet={mobileSrc} />
-          <img src={desktopSrc} alt={brandName} className={imgClassName} />
-        </picture>
+        <>
+          {/* Mobile: emblem-only lockup (logo-icon.png), sized to read clearly in the compact bar */}
+          <img src={mobileSrc} alt={brandName} width={512} height={542} className="h-10 w-auto max-w-full sm:hidden" />
+          {/* sm and up: full colour lockup */}
+          <img src={desktopSrc} alt={brandName} width={1000} height={333} className={`hidden sm:block ${imgClassName}`} />
+        </>
       )}
     </Link>
   );

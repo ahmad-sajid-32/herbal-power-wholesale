@@ -52,10 +52,17 @@
     "href": "/faqs"
   },
   "faqSection": {
-    "sub": "Quick answers about wholesale ordering, delivery and the Practitioner Portal.",
-    "contactPrompt": "Still have a question?",
-    "contactCta": "Contact us",
-    "contactHref": "/contact"
+    "sub": "Quick answers about wholesale ordering, delivery and the Practitioner Portal."
+  },
+  "cta": {
+    "headline": "Ready to Stock Herbal Power Products?",
+    "headlineAccent": "For Practitioners, Pharmacies & Stores Across Pakistan",
+    "body": "Wholesale pricing on DRAP-registered, 100% genuine herbal products — with dedicated support and nationwide delivery for your practice or store.",
+    "primaryCta": "Become a Partner",
+    "primaryHref": "/portal",
+    "secondaryCta": "Browse Products",
+    "secondaryHref": "/products",
+    "imageAlt": "Amber glass bottles of Herbal Power herbal oils"
   },
   "joinCard": {
     "title": "Join Our Network of Health Professionals",
