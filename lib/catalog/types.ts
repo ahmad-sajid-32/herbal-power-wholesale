@@ -79,6 +79,12 @@ export interface SiteConfig {
   logoDesktop: string;
   logoMobile: string;
   logoIcon: string;
+  /** Cream logo variant for use on deep-green surfaces (mobile menu). */
+  logoLight: string;
+  /** Header utility-strip contact details. */
+  phone: string;
+  hours: string;
+  stripTagline: string;
   socials: SocialLink[];
 }
 

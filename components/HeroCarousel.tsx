@@ -29,7 +29,7 @@ export default function HeroCarousel({
     <section
       aria-roledescription="carousel"
       aria-label="Featured offers"
-      className="group relative flex min-h-[560px] w-full items-center overflow-hidden bg-primary-dark md:h-[calc(100svh-120px)] md:min-h-[520px]"
+      className="group relative flex min-h-[560px] w-full items-center overflow-hidden bg-primary-dark md:h-[calc(100svh-105px)] md:min-h-[520px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

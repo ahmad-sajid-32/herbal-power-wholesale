@@ -105,5 +105,9 @@ export const siteConfig: SiteConfig = {
   logoDesktop: cmsSiteConfig.brand.logoDesktop,
   logoMobile: cmsSiteConfig.brand.logoMobile,
   logoIcon: cmsSiteConfig.brand.logoIcon,
+  logoLight: cmsSiteConfig.brand.logoLight,
+  phone: cmsSiteConfig.contact.phone,
+  hours: cmsSiteConfig.contact.hours,
+  stripTagline: cmsSiteConfig.contact.stripTagline,
   socials: cmsSiteConfig.socials as SiteConfig["socials"],
 };
