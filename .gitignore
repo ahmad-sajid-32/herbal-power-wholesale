@@ -50,4 +50,8 @@ next-env.d.ts
 
 /app/fonts/*.woff2
 /public/images/stores-hero.jpg
+/public/images/faqs-hero.jpg
+/public/images/about-hero.jpg
+/public/images/contact-hero.jpg
+/public/images/portal-hero.jpg
 /public/images/videos/*.jpg

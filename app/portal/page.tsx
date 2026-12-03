@@ -40,8 +40,14 @@ export default async function PortalPage() {
   return (
     <div>
       {/* Banner with Opening Soon chip */}
-      <section className="page-hero">
-        <div className="w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
+      <section className="page-hero relative overflow-hidden">
+        {config.portalHeroImage && (
+          <div aria-hidden="true" className="img-fade-left pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block lg:w-[42%]">
+            <img src={config.portalHeroImage} alt="" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-primary/20" />
+          </div>
+        )}
+        <div className="relative w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
           <Reveal>
             <span className="inline-flex items-center rounded-full bg-accent px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-widest text-primary-dark">
               {copy.chip}

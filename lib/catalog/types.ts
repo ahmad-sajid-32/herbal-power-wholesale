@@ -98,6 +98,13 @@ export interface SiteConfig {
   heroBadges: string[];
   /** Right-side image for the Find a Store banner (fades into the green). */
   storesHeroImage: string;
+  /** Right-side banner images for the FAQs / About / Contact / Portal pages,
+   *  same fade-into-green treatment as the store banner. Optional: a page
+   *  simply renders its plain banner when the CMS carries no image. */
+  faqsHeroImage?: string;
+  aboutHeroImage?: string;
+  contactHeroImage?: string;
+  portalHeroImage?: string;
   logoDesktop: string;
   logoMobile: string;
   logoIcon: string;

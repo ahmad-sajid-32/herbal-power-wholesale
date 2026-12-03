@@ -22,12 +22,18 @@ const icons: Record<string, LucideIcon> = {
  * copy fits this page unchanged; the photo comes from hero slide 1).
  */
 export default async function AboutPage() {
-  const slides = await catalog.getHeroSlides();
+  const [slides, config] = await Promise.all([catalog.getHeroSlides(), catalog.getSiteConfig()]);
   return (
     <div>
       {/* Banner */}
-      <section className="page-hero">
-        <div className="w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
+      <section className="page-hero relative overflow-hidden">
+        {config.aboutHeroImage && (
+          <div aria-hidden="true" className="img-fade-left pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block lg:w-[42%]">
+            <img src={config.aboutHeroImage} alt="" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-primary/20" />
+          </div>
+        )}
+        <div className="relative w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10 2xl:px-16">
           <Reveal>
             <h1 className="font-serif text-4xl font-bold text-cream sm:text-5xl">{copy.title}</h1>
             <div aria-hidden="true" className="mt-4 h-[3px] w-44 rounded-full bg-accent" />
