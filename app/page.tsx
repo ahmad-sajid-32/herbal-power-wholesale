@@ -8,6 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import QuickLinks from "@/components/QuickLinks";
 import TrustBar from "@/components/TrustBar";
 import BottomCards from "@/components/BottomCards";
+import HomeFaqSection from "@/components/HomeFaqSection";
 import Reveal from "@/components/Reveal";
 
 export default async function Home() {
@@ -81,13 +82,16 @@ export default async function Home() {
         <QuickLinks />
       </div>
 
-      {/* Combined section: full-width trust band, action cards overlapping its bottom edge */}
+      {/* Combined section: full-width trust band, two action cards overlapping its bottom edge */}
       <section className="relative">
         <TrustBar />
         <div className="relative z-10 -mt-16 w-full px-4 pb-12 sm:px-6 md:-mt-28 md:pb-16 lg:px-10 2xl:px-16">
-          <BottomCards faqs={faqs} />
+          <BottomCards />
         </div>
       </section>
+
+      {/* FAQ section: full accordion, moved out of the old cards row */}
+      <HomeFaqSection faqs={faqs} />
     </div>
   );
 }

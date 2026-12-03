@@ -51,6 +51,12 @@
     "cta": "View More FAQs",
     "href": "/faqs"
   },
+  "faqSection": {
+    "sub": "Quick answers about wholesale ordering, delivery and the Practitioner Portal.",
+    "contactPrompt": "Still have a question?",
+    "contactCta": "Contact us",
+    "contactHref": "/contact"
+  },
   "joinCard": {
     "title": "Join Our Network of Health Professionals",
     "body": "Together for a Healthier Society",
