@@ -69,7 +69,15 @@ export interface RegulatoryDocument {
 export interface VideoItem {
   slug: string;
   title: string;
+  /** YouTube video ID; absent until the client publishes the video — the UI
+   *  then shows the cover with a "Coming Soon" state instead of a player. */
   youtubeId?: string;
+  /** Library grouping used by the filter pills (e.g. "Product Guides"). */
+  category?: string;
+  /** Runtime label (e.g. "4:32"); only shown when the data carries it. */
+  duration?: string;
+  /** 16:9 cover image used until (and unless) a YouTube thumbnail exists. */
+  thumbnail?: string;
 }
 
 export interface Faq {

@@ -97,7 +97,12 @@ export const heroSlides: HeroSlide[] = [
 export const stores: Store[] = cmsStores as Store[];
 export const documents: RegulatoryDocument[] = cmsDocuments as RegulatoryDocument[];
 export const videos: VideoItem[] = [
-  { slug: "product-intro", title: "Product & Treatment Guidance Videos" },
+  {
+    slug: "product-intro",
+    title: "Product & Treatment Guidance Videos",
+    category: "Product Guides",
+    thumbnail: "/images/videos/product-intro.jpg",
+  },
 ];
 export const faqs: Faq[] = cmsFaqs as Faq[];
 
