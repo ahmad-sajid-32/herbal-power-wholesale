@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MessageCircleQuestionMark } from "lucide-react";
+import { ArrowRight, MessageCircleQuestionMark } from "lucide-react";
 import home from "@/data/home.json";
 import type { Faq } from "@/lib/catalog/types";
+import FaqAccordion from "@/components/FaqAccordion";
 import Reveal from "@/components/Reveal";
 
 /**
  * FAQ accordion section for the home page (moved out of the old BottomCards
  * FAQ card). The home page passes only the first 6 FAQs; the full list lives
- * on /faqs, linked by the "View All FAQs" button below the accordion. Uses
- * the same details/summary accordion pattern as app/faqs/page.tsx — that
- * page stays untouched.
+ * on /faqs, linked by the "View All FAQs" button below the accordion. The
+ * accordion itself is the shared components/FaqAccordion — one source for
+ * both this section and the /faqs page.
  */
 export default function HomeFaqSection({ faqs }: { faqs: Faq[] }) {
   if (faqs.length === 0) return null;
@@ -28,22 +29,8 @@ export default function HomeFaqSection({ faqs }: { faqs: Faq[] }) {
         </Reveal>
 
         <Reveal delay={110}>
-          <div className="mt-6 space-y-3">
-            {faqs.map((f) => (
-              <details
-                key={f.question}
-                className="faq group rounded-xl border border-border bg-surface p-4 transition duration-300 hover:border-primary hover:shadow-md"
-              >
-                <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold text-primary-dark">
-                  {f.question}
-                  <ChevronDown
-                    className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="mt-2 text-muted">{f.answer}</p>
-              </details>
-            ))}
+          <div className="mt-6">
+            <FaqAccordion faqs={faqs} />
           </div>
         </Reveal>
 
